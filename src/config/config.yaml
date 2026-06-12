@@ -1,0 +1,51 @@
+app:
+  debug: true
+  environment: development
+  name: Outlook-WhatsApp Bridge
+  version: 1.0.0
+database:
+  echo: false
+  pool_size: 5
+  postgresql:
+    database: outlook_bridge
+    host: localhost
+    password: ''
+    port: 5432
+    username: postgres
+  sqlite_path: data/bridge.db
+  type: sqlite
+logging:
+  backup_count: 5
+  file: logs/bridge.log
+  format: '{time:YYYY-MM-DD HH:mm:ss} | {level:<8} | {name}:{function}:{line} | {message}'
+  level: DEBUG
+  max_bytes: 10485760
+notifications:
+  enabled: true
+  on_error: true
+  on_reconnect: true
+outlook:
+  auto_reconnect: true
+  folder: INBOX
+  mark_as_read: true
+  max_reconnect_attempts: 5
+  poll_interval_seconds: 10
+  reconnect_delay_seconds: 5
+test:
+  key: value123
+tickets:
+  auto_close_days: 7
+  initial_number: 1
+  prefix: TKT
+whatsapp:
+  business_api:
+    api_token: ''
+    api_url: ''
+    phone_number_id: ''
+    webhook_secret: ''
+  provider: web
+  web:
+    headless: false
+    qr_timeout_seconds: 120
+    timeout_seconds: 60
+    user_data_dir: data/whatsapp_profile

@@ -1,0 +1,38 @@
+# Core
+pywin32>=306
+playwright>=1.40.0
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Configuration & Logging
+pyyaml>=6.0
+loguru>=0.7.2
+
+# HTTP (WhatsApp Business API)
+requests>=2.31.0
+
+# Scheduling
+schedule>=1.2.0
+apscheduler>=3.10.0
+
+# Database drivers
+psycopg2-binary>=2.9.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Utilities
+cryptography>=41.0.0
+python-dateutil>=2.8.0
+
+# Optional: Web interface (future)
+# fastapi>=0.108.0
+# uvicorn>=0.25.0
+# python-multipart>=0.0.6
+
+# Optional: AI suggestions (future)
+# openai>=1.6.0
+# langchain>=0.1.0

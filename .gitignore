@@ -1,0 +1,41 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Database
+data/*.db
+
+# Logs
+logs/
+*.log
+
+# WhatsApp profile
+data/whatsapp_profile/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+*.env.local
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Config overrides
+config.override.yaml
