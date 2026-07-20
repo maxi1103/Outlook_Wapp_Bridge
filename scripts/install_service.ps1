@@ -1,5 +1,5 @@
 $ServiceName = "OutlookWappBridge"
-$DisplayName = "Outlook-WhatsApp Bridge Service"
+$DisplayName = "Outlook-Telegram Bridge Service"
 $Description = "Bidirectional bridge that forwards Outlook emails to WhatsApp and sends replies back to Outlook."
 
 $PythonPath = (Get-Command python).Source

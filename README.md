@@ -18,8 +18,8 @@ Outlook ──► Python Bridge ──► Telegram
 ## Instalación rápida
 
 ```bash
-git clone https://github.com/maxi1103/Outlook_Wapp_Bridge.git
-cd Outlook_Wapp_Bridge
+git clone https://github.com/maxi1103/Outlook_Telegram_Bridge.git
+cd Outlook_Telegram_Bridge
 pip install -r requirements.txt
 ```
 

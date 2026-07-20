@@ -151,7 +151,7 @@ Outlook          Python Bridge          DB (SQLite)        Telegram
 ## 5. Folder Structure
 
 ```
-/Outlook_Wapp_Bridge
+/Outlook_Telegram_Bridge
 ├── src/
 │   ├── main.py                    # Entry point
 │   ├── config/
