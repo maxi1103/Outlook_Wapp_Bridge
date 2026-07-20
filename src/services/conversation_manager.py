@@ -9,7 +9,7 @@ from src.database.models import (
     Message as MessageModel,
 )
 from src.models.email_data import EmailData
-from src.models.whatsapp_message import WhatsAppMessage
+from src.models.telegram_message import TelegramMessage
 from src.repositories.attachment_repository import AttachmentRepository
 from src.repositories.conversation_repository import ConversationRepository
 from src.repositories.email_repository import EmailRepository
@@ -30,7 +30,7 @@ class ConversationManager:
         self._attachment_repo = AttachmentRepository()
         self._ticket_manager = TicketManager()
 
-    def process_incoming_email(self, email_data: EmailData, whatsapp_chat_id: str) -> Optional[str]:
+    def process_incoming_email(self, email_data: EmailData, chat_id: str) -> Optional[str]:
         try:
             if self._email_repo.exists_entry_id(email_data.entry_id):
                 log.debug(f"Email already processed: {email_data.entry_id}")
@@ -58,7 +58,7 @@ class ConversationManager:
 
             ticket = self._ticket_manager.create_ticket(
                 email_id=saved_email.id,
-                whatsapp_chat_id=whatsapp_chat_id,
+                whatsapp_chat_id=chat_id,
             )
 
             message = MessageModel(
@@ -82,7 +82,7 @@ class ConversationManager:
             log.error(f"Error processing incoming email: {e}")
             return None
 
-    def process_whatsapp_reply(self, message: WhatsAppMessage) -> bool:
+    def process_incoming_reply(self, message: TelegramMessage) -> bool:
         try:
             ticket_code = message.ticket_code
             if not ticket_code:
@@ -97,8 +97,8 @@ class ConversationManager:
             message_model = MessageModel(
                 ticket_id=ticket.id,
                 direction="incoming",
-                source="whatsapp",
-                content=message.body,
+                source="telegram",
+                content=message.text,
             )
             self._message_repo.save(message_model)
 
@@ -106,11 +106,11 @@ class ConversationManager:
                 ticket.id, {"last_activity": datetime.now(timezone.utc)}
             )
 
-            log.info(f"WhatsApp reply stored for ticket {ticket_code}")
+            log.info(f"Reply stored for ticket {ticket_code}")
             return True
 
         except Exception as e:
-            log.error(f"Error processing WhatsApp reply: {e}")
+            log.error(f"Error processing reply: {e}")
             return False
 
     def get_email_by_ticket_code(self, ticket_code: str) -> Optional[EmailModel]:

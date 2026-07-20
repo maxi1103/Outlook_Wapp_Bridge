@@ -10,8 +10,8 @@ from src.config.settings import ConfigManager
 class TestConfigManager:
     def test_default_config(self):
         config = ConfigManager()
-        assert config.get("app.name") == "Outlook-WhatsApp Bridge"
-        assert config.get("app.version") == "1.0.0"
+        assert config.get("app.name") == "Outlook-Telegram Bridge"
+        assert config.get("app.version") == "1.2.0"
         assert config.get("database.type") == "sqlite"
         assert config.get("outlook.poll_interval_seconds") == 10
 
@@ -27,5 +27,5 @@ class TestConfigManager:
 
     def test_nested_get(self):
         config = ConfigManager()
-        assert config.get("whatsapp.web.headless") is False
+        assert config.get("telegram.target_chat_id") == 0
         assert config.get("tickets.prefix") == "TKT"

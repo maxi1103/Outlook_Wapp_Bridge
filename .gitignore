@@ -28,14 +28,15 @@ data/whatsapp_profile/
 Thumbs.db
 .DS_Store
 
-# Environment
+# Sensitive data — NEVER commit
 .env
-*.env.local
+.env.*
+config.override.yaml
+
+# Allow example/template files
+!.env.example
 
 # Distribution
 dist/
 build/
 *.egg-info/
-
-# Config overrides
-config.override.yaml

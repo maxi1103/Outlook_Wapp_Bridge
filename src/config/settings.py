@@ -1,7 +1,9 @@
 import os
 from pathlib import Path
 from typing import Any, Dict, Optional
+
 import yaml
+from dotenv import load_dotenv
 
 
 class ConfigManager:
@@ -19,9 +21,17 @@ class ConfigManager:
         self._config: Dict[str, Any] = {}
         self._config_path = config_path or os.getenv(
             "CONFIG_PATH",
-            str(Path(__file__).resolve().parent.parent.parent / "src" / "config" / "config.yaml"),
+            str(Path(__file__).resolve().parent / "config.yaml"),
         )
+        self._load_env()
         self.load()
+
+    def _load_env(self):
+        env_path = Path(__file__).resolve().parent.parent.parent / ".env"
+        if env_path.exists():
+            load_dotenv(env_path)
+        else:
+            load_dotenv()
 
     def load(self):
         path = Path(self._config_path)
@@ -48,6 +58,9 @@ class ConfigManager:
                 return default
         return value if value is not None else default
 
+    def get_secret(self, env_key: str, default: Any = None) -> Any:
+        return os.getenv(env_key, default)
+
     def set(self, key: str, value: Any):
         keys = key.split(".")
         target = self._config
@@ -66,8 +79,8 @@ class ConfigManager:
     def _defaults() -> Dict[str, Any]:
         return {
             "app": {
-                "name": "Outlook-WhatsApp Bridge",
-                "version": "1.0.0",
+                "name": "Outlook-Telegram Bridge",
+                "version": "1.2.0",
                 "environment": "development",
                 "debug": True,
             },
@@ -79,31 +92,12 @@ class ConfigManager:
                 "folder": "INBOX",
                 "mark_as_read": True,
             },
-            "whatsapp": {
-                "provider": "web",
-                "web": {
-                    "headless": False,
-                    "user_data_dir": "data/whatsapp_profile",
-                    "timeout_seconds": 60,
-                    "qr_timeout_seconds": 120,
-                },
-                "business_api": {
-                    "api_url": "",
-                    "api_token": "",
-                    "phone_number_id": "",
-                    "webhook_secret": "",
-                },
+            "telegram": {
+                "target_chat_id": 0,
             },
             "database": {
                 "type": "sqlite",
                 "sqlite_path": "data/bridge.db",
-                "postgresql": {
-                    "host": "localhost",
-                    "port": 5432,
-                    "database": "outlook_bridge",
-                    "username": "postgres",
-                    "password": "",
-                },
                 "pool_size": 5,
                 "echo": False,
             },
