@@ -70,7 +70,30 @@ class OutlookService:
         try:
             return self._namespace.GetItemFromID(entry_id)
         except Exception as e:
-            log.error(f"Failed to get item by EntryID {entry_id}: {e}")
+            log.warning(f"GetItemFromID failed for {entry_id}: {e}")
+        try:
+            default_store = self._namespace.DefaultStore
+            store_id = default_store.StoreID
+            return self._namespace.GetItemFromID(entry_id, store_id)
+        except Exception as e:
+            log.warning(f"GetItemFromID with StoreID failed for {entry_id}: {e}")
+        return self._search_item_by_entry_id(entry_id)
+
+    def _search_item_by_entry_id(self, entry_id: str):
+        try:
+            inbox = self.get_inbox()
+            items = inbox.Items
+            items.Sort("[ReceivedTime]", True)
+            for item in items:
+                try:
+                    if getattr(item, "EntryID", None) == entry_id:
+                        return item
+                except Exception:
+                    continue
+            log.error(f"Item not found by search either: {entry_id}")
+            return None
+        except Exception as e:
+            log.error(f"Search fallback failed for {entry_id}: {e}")
             return None
 
     def get_unread_emails(self) -> List[EmailData]:

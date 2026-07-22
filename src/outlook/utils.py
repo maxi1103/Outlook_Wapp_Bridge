@@ -8,6 +8,13 @@ from src.utils.logger import logger_service
 log = logger_service.get_logger(__name__)
 
 
+def _sanitize_str(value) -> Optional[str]:
+    if value is None:
+        return None
+    s = str(value)
+    return s.encode("utf-8", errors="replace").decode("utf-8")
+
+
 def extract_email_data(item) -> Optional[EmailData]:
     try:
         attachments = []
@@ -32,11 +39,11 @@ def extract_email_data(item) -> Optional[EmailData]:
 
         email_data = EmailData(
             entry_id=str(item.EntryID),
-            conversation_id=str(item.ConversationID) if hasattr(item, "ConversationID") else None,
-            sender_name=getattr(item, "SenderName", None),
+            conversation_id=_sanitize_str(getattr(item, "ConversationID", None)),
+            sender_name=_sanitize_str(getattr(item, "SenderName", None)),
             sender_email=_extract_sender_email(item),
-            subject=getattr(item, "Subject", None),
-            body=getattr(item, "Body", None),
+            subject=_sanitize_str(getattr(item, "Subject", None)),
+            body=_sanitize_str(getattr(item, "Body", None)),
             received_at=received_at,
             attachments=attachments,
             raw_item=item,

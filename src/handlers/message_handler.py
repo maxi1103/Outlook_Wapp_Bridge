@@ -33,7 +33,10 @@ class MessageHandler:
 
             item = self._outlook.get_item(email.entry_id)
             if not item:
-                log.error(f"Could not open Outlook item for entry_id: {email.entry_id}")
+                log.error(
+                    f"Could not find Outlook item for ticket {message.ticket_code} "
+                    f"(entry_id={email.entry_id}). The email may have been moved or deleted."
+                )
                 return
 
             reply_body = format_reply_for_email(
